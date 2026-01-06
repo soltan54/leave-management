@@ -2,9 +2,7 @@ package com.conges.service;
 
 import com.conges.model.Utilisateur;
 
-/**
- * Classe singleton pour gérer la session utilisateur
- */
+
 public class SessionManager {
     private static SessionManager instance;
     private Utilisateur utilisateurConnecte;

@@ -16,9 +16,7 @@ import com.conges.database.DatabaseConnection;
 import com.conges.model.DemandeConge;
 import com.conges.model.StatutDemande;
 
-/**
- * DAO pour gérer les demandes de congés (MySQL)
- */
+
 public class DemandeCongeDAO {
     private static DemandeCongeDAO instance;
     private Connection connection;
@@ -141,8 +139,8 @@ public class DemandeCongeDAO {
     public DemandeConge ajouter(DemandeConge demande) {
         String sql = "INSERT INTO demandes_conge (id_utilisateur, id_type_conge, date_debut, date_fin, " +
                     "nombre_jours, motif, statut, date_creation) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
-        
-        System.out.println("Tentative d'ajout de demande pour l'utilisateur " + demande.getIdUtilisateur()); // Debug
+
+        System.out.println("Tentative d'ajout de demande pour l'utilisateur " + demande.getIdUtilisateur());
         
         try (PreparedStatement pstmt = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             pstmt.setInt(1, demande.getIdUtilisateur());
@@ -153,15 +151,15 @@ public class DemandeCongeDAO {
             pstmt.setString(6, demande.getMotif());
             pstmt.setString(7, demande.getStatut().name());
             pstmt.setTimestamp(8, Timestamp.valueOf(demande.getDateCreation().atStartOfDay()));
-            
+
             int affectedRows = pstmt.executeUpdate();
-            System.out.println("Lignes affectées: " + affectedRows); // Debug
+            System.out.println("Lignes affectées: " + affectedRows);
             
             if (affectedRows > 0) {
                 try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
                     if (generatedKeys.next()) {
                         demande.setId(generatedKeys.getInt(1));
-                        System.out.println("Demande ajoutée avec l'ID: " + demande.getId()); // Debug
+                        System.out.println("Demande ajoutée avec l'ID: " + demande.getId());
                     }
                 }
             }

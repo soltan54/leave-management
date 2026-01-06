@@ -13,9 +13,7 @@ import java.util.Optional;
 import com.conges.database.DatabaseConnection;
 import com.conges.model.SoldeConge;
 
-/**
- * DAO pour gérer les soldes de congés (MySQL)
- */
+
 public class SoldeCongeDAO {
     private static SoldeCongeDAO instance;
     private Connection connection;
@@ -173,9 +171,7 @@ public class SoldeCongeDAO {
         }
     }
     
-    /**
-     * Initialise les soldes d'un nouvel utilisateur pour l'année en cours
-     */
+
     public void initialiserSoldesUtilisateur(int idUtilisateur) {
         int anneeActuelle = LocalDate.now().getYear();
         TypeCongeDAO typeCongeDAO = TypeCongeDAO.getInstance();

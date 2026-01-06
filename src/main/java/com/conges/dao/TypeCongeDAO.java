@@ -12,9 +12,7 @@ import java.util.Optional;
 import com.conges.database.DatabaseConnection;
 import com.conges.model.TypeConge;
 
-/**
- * DAO pour gérer les types de congés (MySQL)
- */
+
 public class TypeCongeDAO {
     private static TypeCongeDAO instance;
     private Connection connection;

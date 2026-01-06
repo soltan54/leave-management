@@ -1,8 +1,5 @@
 package com.conges.model;
 
-/**
- * Énumération des rôles utilisateurs dans le système
- */
 public enum Role {
     EMPLOYE("Employé"),
     MANAGER("Manager"),

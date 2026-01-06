@@ -1,8 +1,5 @@
 package com.conges.model;
 
-/**
- * Énumération des statuts possibles pour une demande de congé
- */
 public enum StatutDemande {
     EN_ATTENTE("En attente"),
     APPROUVEE("Approuvée"),

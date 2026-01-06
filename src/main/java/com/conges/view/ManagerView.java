@@ -36,9 +36,6 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-/**
- * Vue du tableau de bord manager
- */
 public class ManagerView {
     private Stage stage;
     private Utilisateur utilisateur;
@@ -60,14 +57,11 @@ public class ManagerView {
         
         BorderPane root = new BorderPane();
         root.setStyle("-fx-background-color: #ecf0f1;");
-        
-        // En-tête
+
         root.setTop(creerEntete());
-        
-        // Menu à gauche
+
         root.setLeft(creerMenu());
-        
-        // Contenu principal
+
         root.setCenter(creerContenuAccueil());
         
         Scene scene = new Scene(root);
@@ -119,13 +113,10 @@ public class ManagerView {
         Button btnDemandesEquipe = creerBoutonMenu("📋 Demandes équipe");
         btnDemandesEquipe.setOnAction(e -> afficherDemandesEquipe());
         
-        Button btnPlanning = creerBoutonMenu("📅 Planning équipe");
-        btnPlanning.setOnAction(e -> afficherPlanning());
-        
         Button btnEquipe = creerBoutonMenu("👥 Mon équipe");
         btnEquipe.setOnAction(e -> afficherEquipe());
         
-        menu.getChildren().addAll(btnAccueil, btnDemandesEquipe, btnPlanning, btnEquipe);
+        menu.getChildren().addAll(btnAccueil, btnDemandesEquipe, btnEquipe);
         
         return menu;
     }
@@ -167,28 +158,26 @@ public class ManagerView {
         Label welcomeLabel = new Label("Bienvenue, " + utilisateur.getPrenom() + " !");
         welcomeLabel.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         welcomeLabel.setTextFill(Color.web("#2c3e50"));
-        
-        // Cartes de statistiques
+
         HBox statsBox = new HBox(20);
-        
-        System.out.println("Manager ID: " + utilisateur.getId()); // Debug
+
+        System.out.println("Manager ID: " + utilisateur.getId());
         List<DemandeConge> demandes = congeService.getDemandesEquipe(utilisateur.getId());
-        System.out.println("Nombre de demandes de l'équipe: " + demandes.size()); // Debug
+        System.out.println("Nombre de demandes de l'équipe: " + demandes.size());
         long demandesEnAttente = demandes.stream()
             .filter(d -> d.getStatut() == StatutDemande.EN_ATTENTE)
             .count();
         
         List<Utilisateur> employes = utilisateurDAO.getEmployesParManager(utilisateur.getId());
-        System.out.println("Nombre d'employés dans l'équipe: " + employes.size()); // Debug
-        employes.forEach(emp -> System.out.println("  - " + emp.getNomComplet())); // Debug
+        System.out.println("Nombre d'employés dans l'équipe: " + employes.size());
+        employes.forEach(emp -> System.out.println("  - " + emp.getNomComplet()));
         
         VBox card1 = creerCarte("Demandes en attente", String.valueOf(demandesEnAttente), "#e67e22");
         VBox card2 = creerCarte("Total demandes", String.valueOf(demandes.size()), "#3498db");
         VBox card3 = creerCarte("Membres d'équipe", String.valueOf(employes.size()), "#2ecc71");
         
         statsBox.getChildren().addAll(card1, card2, card3);
-        
-        // Demandes récentes en attente
+
         Label demandesTitle = new Label("Demandes en attente");
         demandesTitle.setFont(Font.font("Arial", FontWeight.BOLD, 16));
         
@@ -443,7 +432,7 @@ public class ManagerView {
         demandesTable.getColumns().addAll(employeCol, typeCol, dateDebutCol, dateFinCol, 
                                           nbJoursCol, statutCol, actionsCol);
         
-        // Charger les données
+        
         List<DemandeConge> demandes = congeService.getDemandesEquipe(utilisateur.getId());
         demandesTable.setItems(FXCollections.observableArrayList(demandes));
         
@@ -453,21 +442,6 @@ public class ManagerView {
         root.setCenter(content);
     }
     
-    private void afficherPlanning() {
-        VBox content = new VBox(20);
-        content.setPadding(new Insets(30));
-        
-        Label titleLabel = new Label("Planning de l'équipe");
-        titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 20));
-        
-        Label infoLabel = new Label("Fonctionnalité à venir : Affichage calendrier des congés de l'équipe");
-        infoLabel.setTextFill(Color.web("#95a5a6"));
-        
-        content.getChildren().addAll(titleLabel, infoLabel);
-        
-        BorderPane root = (BorderPane) stage.getScene().getRoot();
-        root.setCenter(content);
-    }
     
     private void afficherEquipe() {
         VBox content = new VBox(20);

@@ -2,9 +2,7 @@ package com.conges.model;
 
 import java.time.LocalDate;
 
-/**
- * Classe représentant un utilisateur du système
- */
+
 public class Utilisateur {
     private int id;
     private String nom;
@@ -14,7 +12,7 @@ public class Utilisateur {
     private Role role;
     private String departement;
     private LocalDate dateEmbauche;
-    private Integer idManager; // ID du manager (null pour les admins)
+    private Integer idManager;
     private boolean actif;
     
     public Utilisateur() {
@@ -33,8 +31,7 @@ public class Utilisateur {
         this.idManager = idManager;
         this.actif = true;
     }
-    
-    // Getters et Setters
+
     public int getId() {
         return id;
     }

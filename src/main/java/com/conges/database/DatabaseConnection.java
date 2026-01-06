@@ -4,24 +4,19 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-/**
- * Classe singleton pour gérer la connexion à la base de données MySQL
- */
+
 public class DatabaseConnection {
     private static DatabaseConnection instance;
     private Connection connection;
-    
-    // Configuration de la base de données
+
     private static final String DB_URL = "jdbc:mysql://localhost:3306/gestion_conges";
-    private static final String DB_USER = "root";
-    private static final String DB_PASSWORD = ""; // Par défaut XAMPP n'a pas de mot de passe
-    
+    private static final String DB_USER = "appuser";
+    private static final String DB_PASSWORD = "apppass123";
+
     private DatabaseConnection() {
         try {
-            // Charger le driver MySQL
             Class.forName("com.mysql.cj.jdbc.Driver");
-            
-            // Établir la connexion
+
             connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
             System.out.println("✅ Connexion à la base de données réussie !");
             
@@ -38,9 +33,7 @@ public class DatabaseConnection {
         }
     }
     
-    /**
-     * Retourne l'instance unique de DatabaseConnection
-     */
+
     public static DatabaseConnection getInstance() {
         if (instance == null) {
             synchronized (DatabaseConnection.class) {
@@ -51,13 +44,9 @@ public class DatabaseConnection {
         }
         return instance;
     }
-    
-    /**
-     * Retourne la connexion à la base de données
-     */
+
     public Connection getConnection() {
         try {
-            // Vérifier si la connexion est toujours valide
             if (connection == null || connection.isClosed()) {
                 connection = DriverManager.getConnection(DB_URL, DB_USER, DB_PASSWORD);
             }
@@ -68,9 +57,6 @@ public class DatabaseConnection {
         return connection;
     }
     
-    /**
-     * Ferme la connexion à la base de données
-     */
     public void closeConnection() {
         if (connection != null) {
             try {
@@ -83,9 +69,7 @@ public class DatabaseConnection {
         }
     }
     
-    /**
-     * Teste la connexion à la base de données
-     */
+
     public boolean testConnection() {
         try {
             return connection != null && !connection.isClosed();

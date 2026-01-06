@@ -1,8 +1,6 @@
 package com.conges.model;
 
-/**
- * Classe représentant un type de congé
- */
+
 public class TypeConge {
     private int id;
     private String nom;
@@ -20,8 +18,7 @@ public class TypeConge {
         this.joursMaxParAn = joursMaxParAn;
         this.estPayé = estPayé;
     }
-    
-    // Getters et Setters
+
     public int getId() {
         return id;
     }

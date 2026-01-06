@@ -15,9 +15,7 @@ import com.conges.database.DatabaseConnection;
 import com.conges.model.Role;
 import com.conges.model.Utilisateur;
 
-/**
- * DAO pour gérer les utilisateurs avec MySQL
- */
+
 public class UtilisateurDAO {
     private static UtilisateurDAO instance;
     private final Connection connection;
@@ -32,10 +30,7 @@ public class UtilisateurDAO {
         }
         return instance;
     }
-    
-    /**
-     * Récupère tous les utilisateurs
-     */
+
     public List<Utilisateur> getTous() {
         List<Utilisateur> utilisateurs = new ArrayList<>();
         String sql = "SELECT * FROM utilisateurs ORDER BY id";
@@ -53,10 +48,7 @@ public class UtilisateurDAO {
         
         return utilisateurs;
     }
-    
-    /**
-     * Récupère un utilisateur par son ID
-     */
+
     public Optional<Utilisateur> getParId(int id) {
         String sql = "SELECT * FROM utilisateurs WHERE id = ?";
         
@@ -75,10 +67,7 @@ public class UtilisateurDAO {
         
         return Optional.empty();
     }
-    
-    /**
-     * Récupère un utilisateur par son email
-     */
+
     public Optional<Utilisateur> getParEmail(String email) {
         String sql = "SELECT * FROM utilisateurs WHERE email = ?";
         
@@ -98,9 +87,6 @@ public class UtilisateurDAO {
         return Optional.empty();
     }
     
-    /**
-     * Récupère les utilisateurs par rôle
-     */
     public List<Utilisateur> getParRole(Role role) {
         List<Utilisateur> utilisateurs = new ArrayList<>();
         String sql = "SELECT * FROM utilisateurs WHERE role = ? ORDER BY nom, prenom";
@@ -121,15 +107,12 @@ public class UtilisateurDAO {
         return utilisateurs;
     }
     
-    /**
-     * Récupère les employés d'un manager
-     */
+
     public List<Utilisateur> getEmployesParManager(int idManager) {
         List<Utilisateur> employes = new ArrayList<>();
         String sql = "SELECT * FROM utilisateurs WHERE id_manager = ? ORDER BY nom, prenom";
-        
-        System.out.println("Recherche des employés pour le manager #" + idManager); // Debug
-        
+
+        System.out.println("Recherche des employés pour le manager #" + idManager);
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setInt(1, idManager);
             
@@ -147,9 +130,6 @@ public class UtilisateurDAO {
         return employes;
     }
     
-    /**
-     * Ajoute un nouvel utilisateur
-     */
     public Utilisateur ajouter(Utilisateur utilisateur) {
         String sql = "INSERT INTO utilisateurs (nom, prenom, email, mot_de_passe, role, " +
                     "departement, date_embauche, id_manager, actif) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -188,9 +168,6 @@ public class UtilisateurDAO {
         return utilisateur;
     }
     
-    /**
-     * Modifie un utilisateur existant
-     */
     public boolean modifier(Utilisateur utilisateur) {
         String sql = "UPDATE utilisateurs SET nom = ?, prenom = ?, email = ?, mot_de_passe = ?, " +
                     "role = ?, departement = ?, date_embauche = ?, id_manager = ?, actif = ? WHERE id = ?";
@@ -221,9 +198,7 @@ public class UtilisateurDAO {
         }
     }
     
-    /**
-     * Supprime un utilisateur
-     */
+
     public boolean supprimer(int id) {
         String sql = "DELETE FROM utilisateurs WHERE id = ?";
         
@@ -237,9 +212,7 @@ public class UtilisateurDAO {
         }
     }
     
-    /**
-     * Authentifie un utilisateur
-     */
+
     public Optional<Utilisateur> authentifier(String email, String motDePasse) {
         String sql = "SELECT * FROM utilisateurs WHERE email = ? AND mot_de_passe = ? AND actif = TRUE";
         
@@ -252,10 +225,10 @@ public class UtilisateurDAO {
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
                     Utilisateur user = mapResultSetToUtilisateur(rs);
-                    System.out.println("Authentification réussie pour: " + user.getEmail() + " - Rôle: " + user.getRole()); // Debug
+                    System.out.println("Authentification réussie pour: " + user.getEmail() + " - Rôle: " + user.getRole());
                     return Optional.of(user);
                 } else {
-                    System.out.println("Aucun utilisateur trouvé avec ces identifiants"); // Debug
+                    System.out.println("Aucun utilisateur trouvé avec ces identifiants");
                 }
             }
         } catch (SQLException e) {
@@ -266,9 +239,7 @@ public class UtilisateurDAO {
         return Optional.empty();
     }
     
-    /**
-     * Convertit un ResultSet en objet Utilisateur
-     */
+
     private Utilisateur mapResultSetToUtilisateur(ResultSet rs) throws SQLException {
         Utilisateur user = new Utilisateur();
         user.setId(rs.getInt("id"));

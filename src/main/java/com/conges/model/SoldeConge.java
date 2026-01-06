@@ -1,8 +1,6 @@
 package com.conges.model;
 
-/**
- * Classe représentant le solde de congés d'un employé pour un type de congé
- */
+
 public class SoldeConge {
     private int id;
     private int idUtilisateur;
@@ -25,8 +23,7 @@ public class SoldeConge {
         this.joursUtilises = joursUtilises;
         this.joursEnAttente = joursEnAttente;
     }
-    
-    // Getters et Setters
+
     public int getId() {
         return id;
     }
@@ -83,9 +80,7 @@ public class SoldeConge {
         this.joursEnAttente = joursEnAttente;
     }
     
-    /**
-     * Calcule le solde disponible
-     */
+
     public double getSoldeDisponible() {
         return joursAlloues - joursUtilises - joursEnAttente;
     }

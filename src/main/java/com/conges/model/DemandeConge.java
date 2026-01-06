@@ -3,9 +3,7 @@ package com.conges.model;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 
-/**
- * Classe représentant une demande de congé
- */
+
 public class DemandeConge {
     private int id;
     private int idUtilisateur;
@@ -36,8 +34,7 @@ public class DemandeConge {
         this.motif = motif;
         this.nombreJours = calculerNombreJours();
     }
-    
-    // Getters et Setters
+
     public int getId() {
         return id;
     }
@@ -136,10 +133,7 @@ public class DemandeConge {
         this.commentaireValidation = commentaireValidation;
     }
     
-    /**
-     * Calcule le nombre de jours ouvrables entre dateDebut et dateFin
-     * (Version simplifiée - compte tous les jours)
-     */
+
     private double calculerNombreJours() {
         if (dateDebut != null && dateFin != null) {
             return ChronoUnit.DAYS.between(dateDebut, dateFin) + 1;

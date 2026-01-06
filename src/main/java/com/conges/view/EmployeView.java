@@ -37,9 +37,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-/**
- * Vue du tableau de bord employé
- */
 public class EmployeView {
     private Stage stage;
     private Utilisateur utilisateur;
@@ -60,14 +57,11 @@ public class EmployeView {
         
         BorderPane root = new BorderPane();
         root.setStyle("-fx-background-color: #ecf0f1;");
-        
-        // En-tête
+
         root.setTop(creerEntete());
-        
-        // Menu à gauche
+
         root.setLeft(creerMenu());
-        
-        // Contenu principal
+
         root.setCenter(creerContenuAccueil());
         
         Scene scene = new Scene(root);
@@ -167,10 +161,9 @@ public class EmployeView {
         Label welcomeLabel = new Label("Bienvenue, " + utilisateur.getPrenom() + " !");
         welcomeLabel.setFont(Font.font("Arial", FontWeight.BOLD, 24));
         welcomeLabel.setTextFill(Color.web("#2c3e50"));
-        
-        // Cartes de statistiques
+
         HBox statsBox = new HBox(20);
-        
+
         List<SoldeConge> soldes = congeService.getSoldesEmploye(utilisateur.getId());
         List<DemandeConge> demandes = congeService.getDemandesEmploye(utilisateur.getId());
         
@@ -183,8 +176,7 @@ public class EmployeView {
         VBox card3 = creerCarte("Types de congés", String.valueOf(soldes.size()), "#e67e22");
         
         statsBox.getChildren().addAll(card1, card2, card3);
-        
-        // Soldes rapides
+
         soldesBox = new VBox(10);
         Label soldesTitle = new Label("Vos soldes de congés");
         soldesTitle.setFont(Font.font("Arial", FontWeight.BOLD, 16));
@@ -294,37 +286,31 @@ public class EmployeView {
             "-fx-padding: 30;" +
             "-fx-background-radius: 10;"
         );
-        
-        // Type de congé
+
         Label typeLabel = new Label("Type de congé:");
         ComboBox<TypeConge> typeCombo = new ComboBox<>();
         List<TypeConge> typesConge = congeService.getTypesConge();
-        System.out.println("Nombre de types de congé chargés: " + typesConge.size()); // Debug
-        typesConge.forEach(type -> System.out.println("- " + type.getNom())); // Debug
+        System.out.println("Nombre de types de congé chargés: " + typesConge.size());
+        typesConge.forEach(type -> System.out.println("- " + type.getNom()));
         typeCombo.setItems(FXCollections.observableArrayList(typesConge));
         typeCombo.setPrefWidth(Double.MAX_VALUE);
-        
-        // Date de début
+
         Label dateDebutLabel = new Label("Date de début:");
         DatePicker dateDebutPicker = new DatePicker();
         dateDebutPicker.setPrefWidth(Double.MAX_VALUE);
         
-        // Date de fin
         Label dateFinLabel = new Label("Date de fin:");
         DatePicker dateFinPicker = new DatePicker();
         dateFinPicker.setPrefWidth(Double.MAX_VALUE);
         
-        // Motif
         Label motifLabel = new Label("Motif:");
         TextArea motifArea = new TextArea();
         motifArea.setPrefRowCount(3);
         motifArea.setPromptText("Décrivez la raison de votre demande...");
-        
-        // Message
+
         Label messageLabel = new Label();
-        messageLabel.setWrapText(true);
+
         
-        // Bouton soumettre
         Button submitBtn = new Button("Soumettre la demande");
         submitBtn.setStyle(
             "-fx-background-color: #3498db;" +
@@ -352,20 +338,20 @@ public class EmployeView {
                 messageLabel.setText("Demande soumise avec succès!");
                 messageLabel.setTextFill(Color.web("#27ae60"));
                 
-                // Réinitialiser le formulaire
+                
                 typeCombo.setValue(null);
                 dateDebutPicker.setValue(null);
                 dateFinPicker.setValue(null);
                 motifArea.clear();
                 
-                // Actualiser les soldes
+                
                 soldesBox.getChildren().clear();
                 afficherSoldesResume();
                 
             } catch (Exception ex) {
                 messageLabel.setText("Erreur: " + ex.getMessage());
                 messageLabel.setTextFill(Color.web("#e74c3c"));
-                ex.printStackTrace(); // Afficher l'erreur dans la console
+                ex.printStackTrace(); 
             }
         });
         
@@ -390,7 +376,7 @@ public class EmployeView {
         Label titleLabel = new Label("Mes Demandes de Congés");
         titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 20));
         
-        // Tableau des demandes
+        
         demandesTable = new TableView<>();
         demandesTable.setStyle("-fx-background-color: white;");
         
@@ -445,7 +431,7 @@ public class EmployeView {
         
         demandesTable.getColumns().addAll(typeCol, dateDebutCol, dateFinCol, nbJoursCol, statutCol);
         
-        // Bouton pour actualiser
+       
         Button refreshBtn = new Button("🔄 Actualiser");
         refreshBtn.setStyle(
             "-fx-background-color: #3498db;" +
@@ -455,7 +441,7 @@ public class EmployeView {
         );
         refreshBtn.setOnAction(e -> rafraichirDemandes());
         
-        // Charger les données
+        
         rafraichirDemandes();
         
         content.getChildren().addAll(titleLabel, refreshBtn, demandesTable);
